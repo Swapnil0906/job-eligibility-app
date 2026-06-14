@@ -1,13 +1,5 @@
-let name = "Rahul";
-let age = 22;
-let education = "Graduate";
-let skillScore = 85;
-let projects = 3;
-let relocate = "Yes";
-
 function checkEligibility(age, skillScore, projects) {
     if (age < 18) return "Not Eligible";
-
     if (skillScore < 60) return "Not Eligible";
 
     if (skillScore >= 80 && projects >= 3) {
@@ -50,29 +42,78 @@ function getConfidence(projects) {
     return "Low";
 }
 
-function generateReport() {
-    let eligibility = checkEligibility(age, skillScore, projects);
-    let salary = calculateSalary(skillScore, relocate, education);
-    let confidence = getConfidence(projects);
+function suggestImprovement(skillScore) {
+    if (skillScore >= 60) return "You are already eligible";
 
-    console.log(`Candidate: ${name}`);
-    console.log(`Eligibility: ${eligibility}`);
-    console.log(`Salary: ${salary}`);
-    console.log(`Confidence: ${confidence}`);
-}
+    let gap = 60 - skillScore;
 
-generateReport();
+    if (gap <= 10) {
+        return `You're very close! Just improve ${gap} more points to reach eligibility`;
+    }
 
-for (let i = 1; i <= 3; i++) {
-    console.log(`Processing Candidate ${i}`);
+    return `Increase your skill score by ${gap} points to become eligible`;
 }
 
 function runApp() {
     let name = document.getElementById("name").value;
     let age = Number(document.getElementById("age").value);
+    let education = document.getElementById("education").value;
+    let skillScore = Number(document.getElementById("skill").value);
+    let projects = Number(document.getElementById("projects").value);
+    let relocate = document.getElementById("relocate").value;
 
-    let result = checkEligibility(age, 70, 2);
+    if (!name || age <= 0 || skillScore < 0 || skillScore > 100) {
+        document.getElementById("output").innerText = "Please enter valid inputs";
+        return;
+    }
 
-    document.getElementById("output").innerText =
-        `${name} is ${result}`;
+    let eligibility = checkEligibility(age, skillScore, projects);
+    let salary = calculateSalary(skillScore, relocate, education);
+    let confidence = getConfidence(projects);
+
+
+    let eligibilityClass = eligibility.includes("Not") ? "result-bad" : "result-good";
+    
+
+    let score = calculateScore(skillScore, projects);
+
+    let color = "red";
+    if (score > 70) color = "green";
+    else if (score > 50) color = "orange";
+
+    let rating = "Poor";
+    if (score > 70) rating = "Strong";
+    else if (score > 50) rating = "Average";
+
+
+    let result = `
+    <strong>👤 Candidate:</strong> ${name} <br>
+    <strong class="${eligibilityClass}">📌 ${eligibility}</strong> <br>
+    <strong>💰 Salary:</strong> ${salary} <br>
+    <strong>📊 Confidence:</strong> ${confidence} <br><br>
+
+    <strong>🚀 Score:</strong> ${score}/100 (${rating})
+    <div class="meter">
+        <div class="meter-fill" style="width:${score}%; background:${color};"></div>
+    </div>
+    `;
+
+    if (skillScore < 60) {
+        result += `<br><b>Suggestion:</b> ${suggestImprovement(skillScore)}`;
+    }
+
+    document.getElementById("output").innerHTML = result;
 }
+
+function calculateScore(skillScore, projects) {
+    return Math.min(100, Math.floor((skillScore * 0.7) + (projects * 5)));
+}
+
+document.getElementById("output").style.opacity = 0;
+
+setTimeout(() => {
+    document.getElementById("output").innerHTML = result;
+    document.getElementById("output").style.opacity = 1;
+}, 100);
+
+document.getElementById("output").innerHTML = "Analyzing...";

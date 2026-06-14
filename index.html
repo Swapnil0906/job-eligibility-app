@@ -1,5 +1,45 @@
-<input id="name" placeholder="Name">
-<input id="age" placeholder="Age">
-<button onclick="runApp()">Check</button>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Eligibility Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-<p id="output"></p>
+<div class="container">
+
+    <h1>Job Eligibility & Salary Estimator</h1>
+    <p class="subtitle">Check your eligibility and estimate your salary instantly</p>
+
+    <div class="form">
+
+        <input id="name" placeholder="Full Name">
+        <input id="age" type="number" placeholder="Age">
+
+        <select id="education">
+            <option>Graduate</option>
+            <option>Postgraduate</option>
+            <option>Non-IT</option>
+        </select>
+
+        <input id="skill" type="number" placeholder="JS Skill (0-100)">
+        <input id="projects" type="number" placeholder="Projects Completed">
+
+        
+        <select id="relocate">
+            <option value="Yes">Yes (Open to Relocate)</option>
+            <option value="No">No (Location Restricted)</option>
+        </select>
+
+        <button onclick="runApp()">Check Eligibility</button>
+
+    </div>
+
+    <div id="output" class="output"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
